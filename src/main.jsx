@@ -4,6 +4,7 @@ import App from "./App.jsx";
 import "./styles.css";
 import "./partners.css";
 import "./ai-investigation.css";
+import "./ai-reasoning.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
