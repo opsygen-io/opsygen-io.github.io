@@ -6,6 +6,7 @@ const MARKETPLACES = {
   aws: { name: "AWS", url: "https://aws.amazon.com/marketplace/search/results?searchTerms=iVedha" },
 };
 const nav = [
+  { label: "Home", path: "/" },
   { label: "Platform", path: "/solutions" },
   { label: "Partners", path: "/partners" },
   { label: "How it works", path: "/#how-it-works" },
