@@ -42,7 +42,7 @@ function Calculator() {
   const updateConfiguration = (patch) => setConfiguration((current) => ({ ...current, ...patch }));
   const reset = () => { setSelectedAppId(calculatorApps[0].id); setConfiguration(defaultConfiguration(calculatorApps[0])); setProvider("azure"); setVmChoices({}); };
   const estimateText = [
-    "OPSYGEN MANAGED ENVIRONMENT ESTIMATE", "", `TOTAL: ${formatMoney(total)}/month`, `ANNUAL: ${formatMoney(total * 12)}/year", "",
+    "OPSYGEN MANAGED ENVIRONMENT ESTIMATE", "", `TOTAL: ${formatMoney(total)}/month`, `ANNUAL: ${formatMoney(total * 12)}/year`, "",
     app.name.toUpperCase(), `Cloud: ${providerMetadata.label} · ${providerMetadata.regionLabel}`, `Profile: ${profile?.label}`,
     `${app.capacity.label}: ${formatCapacity(configuration.capacity)} ${app.capacity.unit}`, `${app.license.label}: ${license?.label}`,
     `VM t-shirt: ${tier.label} · ${tier.description}`, `VM: ${nodes} × ${vm.sku} · ${vm.vcpu} vCPU · ${vm.memoryGB} GB memory per node`,
