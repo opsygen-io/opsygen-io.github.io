@@ -1,16 +1,27 @@
-/* Cloud provider and VM pricing controls */
-.calculator-cloud-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:34px;padding:16px 18px;border:1px solid #2b3b50;border-radius:10px;background:#09111c}
-.calculator-cloud-bar>div:first-child{display:flex;align-items:center;gap:12px;color:var(--violet2)}
-.calculator-cloud-bar>div:first-child>span{display:flex;flex-direction:column;gap:3px}
-.calculator-cloud-bar strong{color:#dce8f7;font-size:13px}
-.calculator-cloud-bar small{color:#7d8fa7;font-size:10px}
-.calculator-cloud-options{display:flex;gap:8px}
-.calculator-cloud-options button{display:flex;align-items:center;justify-content:space-between;gap:22px;min-width:150px;min-height:46px;padding:10px 14px;border:1px solid #2b3b50;border-radius:7px;background:#0c1521;color:#a9b8cb;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-.calculator-cloud-options button span{color:#6f8097;font-size:9px;font-weight:500}
-.calculator-cloud-options button:hover{border-color:#4f8cff}
-.calculator-cloud-options button.active.azure{border-color:#4f8cff;background:#2f6fe4;color:#fff;box-shadow:0 0 22px #2f6fe42b}
-.calculator-cloud-options button.active.aws{border-color:#fc7e14;background:#fc7e14;color:#fff;box-shadow:0 0 22px #fc7e1429}
-.calculator-cloud-options button.active span{color:#fff}
+/* Provider cards for cloud selection */
+.calculator-cloud-selector{margin-bottom:44px}
+.calculator-cloud-title{display:flex;align-items:center;gap:11px;margin-bottom:17px;color:#79a5e7}
+.calculator-cloud-title h2{margin:0;color:#e4edf8;font-size:20px;letter-spacing:-.025em}
+.calculator-cloud-title p{margin:4px 0 0;color:#7f90a6;font-size:11px}
+.calculator-provider-options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.calculator-provider-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:172px;padding:21px 22px;border:1px solid #29394e;border-radius:10px;background:#09111c;color:#c7d4e4;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s,transform .2s}
+.calculator-provider-card:hover{transform:translateY(-2px);border-color:#496586}
+.calculator-provider-card:focus-visible{outline:2px solid #8cb5ff;outline-offset:3px}
+.calculator-provider-card.active.azure{border-color:#4f8cff;background:linear-gradient(135deg,#10243d,#0a1422);box-shadow:0 0 30px #2f6fe41c}
+.calculator-provider-card.active.aws{border-color:#fc7e14;background:linear-gradient(135deg,#2a1a10,#13120f);box-shadow:0 0 30px #fc7e1414}
+.calculator-provider-top{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:16px;color:#718eaf}
+.calculator-provider-card.azure.active .calculator-provider-top{color:#6ea4ff}
+.calculator-provider-card.aws.active .calculator-provider-top{color:#fc9a48}
+.calculator-provider-check{display:grid;place-items:center;width:21px;height:21px;border:1px solid #384a61;border-radius:50%;color:#fff}
+.calculator-provider-card.azure.active .calculator-provider-check{border-color:#4f8cff;background:#2f6fe4}
+.calculator-provider-card.aws.active .calculator-provider-check{border-color:#fc7e14;background:#fc7e14}
+.calculator-provider-card>strong{font-family:var(--display);color:#edf4fc;font-size:20px;letter-spacing:-.02em}
+.calculator-provider-region{display:flex;align-items:baseline;gap:8px;margin-top:7px;color:#a2b2c6;font-size:12px}
+.calculator-provider-region small{color:#62758e;font-family:ui-monospace,monospace;font-size:9px}
+.calculator-provider-basis{width:100%;margin-top:17px;padding-top:12px;border-top:1px solid #223146;color:#71859e;font-size:10px;letter-spacing:.03em}
+.calculator-provider-card.azure.active .calculator-provider-basis{border-color:#28496f;color:#8eadd6}
+.calculator-provider-card.aws.active .calculator-provider-basis{border-color:#51331d;color:#c39773}
+/* VM sizing and price source */
 .calculator-config-breakdown{grid-template-columns:repeat(4,1fr)}
 .calculator-vm-control{margin-top:22px;padding:20px;border:1px solid #26374c;border-radius:8px;background:#080f18}
 .calculator-vm-control.calculator-control{padding-top:20px}
@@ -31,6 +42,6 @@
 .calculator-summary-apps small{color:#64778f;font-size:9px}
 .calculator-summary-breakdown>div:last-child{padding-top:10px;margin-top:6px;border-top:1px solid #202c3c;color:#9db1c8}
 .calculator-summary-breakdown>div:last-child b{color:#e1ebf8}
-@media(max-width:1100px){.calculator-cloud-options button{min-width:135px;gap:12px}.calculator-vm-meta{flex-wrap:wrap}.calculator-config-breakdown{grid-template-columns:1fr 1fr;row-gap:14px}}
-@media(max-width:700px){.calculator-cloud-bar{align-items:flex-start;flex-direction:column;gap:16px}.calculator-cloud-options{width:100%}.calculator-cloud-options button{flex:1;min-width:0}.calculator-cloud-bar>div:first-child{width:100%}}
-@media(max-width:520px){.calculator-cloud-bar{padding:15px;margin-bottom:28px}.calculator-cloud-options button{gap:6px;padding:9px 10px;font-size:11px}.calculator-cloud-options button span{font-size:8px}.calculator-vm-control{padding:16px 13px}.calculator-vm-control.calculator-control{padding-top:16px}.calculator-vm-heading{align-items:flex-start}.calculator-vm-select{padding-inline:10px}.calculator-vm-select select{font-size:10px}.calculator-vm-meta{align-items:flex-start;flex-direction:column;gap:6px}.calculator-config-breakdown{grid-template-columns:1fr 1fr}.calculator-summary-apps>div{align-items:flex-start}}
+@media(max-width:1100px){.calculator-vm-meta{flex-wrap:wrap}.calculator-config-breakdown{grid-template-columns:1fr 1fr;row-gap:14px}}
+@media(max-width:700px){.calculator-cloud-selector{margin-bottom:36px}.calculator-provider-card{min-height:160px;padding:18px}}
+@media(max-width:520px){.calculator-cloud-title{align-items:flex-start}.calculator-cloud-title h2{font-size:18px}.calculator-cloud-title p{max-width:260px;font-size:10px;line-height:1.5}.calculator-provider-options{gap:9px}.calculator-provider-card{min-height:154px;padding:15px 13px}.calculator-provider-top{margin-bottom:13px}.calculator-provider-card>strong{font-size:17px}.calculator-provider-region{align-items:flex-start;flex-direction:column;gap:3px;font-size:10px}.calculator-provider-basis{margin-top:13px;padding-top:10px;font-size:9px}.calculator-vm-control{padding:16px 13px}.calculator-vm-control.calculator-control{padding-top:16px}.calculator-vm-heading{align-items:flex-start}.calculator-vm-select{padding-inline:10px}.calculator-vm-select select{font-size:10px}.calculator-vm-meta{align-items:flex-start;flex-direction:column;gap:6px}.calculator-config-breakdown{grid-template-columns:1fr 1fr}.calculator-summary-apps>div{align-items:flex-start}}
