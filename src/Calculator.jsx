@@ -30,14 +30,9 @@ function Calculator() {
       total: sum.total + cost.total
     };
   }, { operations: 0, capacity: 0, licensing: 0, total: 0 }), [selected, selectedApps.length]);
-  const toggleApp = (app) => {
+  const selectApp = (app) => {
     setCopied(false);
-    setSelected((current) => {
-      const next = { ...current };
-      if (next[app.id]) delete next[app.id];
-      else next[app.id] = defaultConfiguration(app);
-      return next;
-    });
+    setSelected((current) => current[app.id] ? current : { [app.id]: defaultConfiguration(app) });
   };
   const updateConfiguration = (app, patch) => {
     setCopied(false);
@@ -94,7 +89,7 @@ function Calculator() {
       <div className="container">
         <span className="section-kicker">MANAGED ENVIRONMENT ESTIMATOR</span>
         <h1>Shape the environment.<br /><span>See the operating cost.</span></h1>
-        <p>Select your applications, size each service, and compare license options. Every line in the estimate is traceable to the application metadata.</p>
+        <p>Select one application, size the service, and compare license options. Every line in the estimate is traceable to the application metadata.</p>
         <div className="calculator-hero-note"><SlidersHorizontal size={16} /> Illustrative USD planning prices · Configure without creating an account</div>
       </div>
     </section>
@@ -103,18 +98,18 @@ function Calculator() {
       <div className="container calculator-layout">
         <div className="calculator-workspace">
           <div className="calculator-step-heading">
-            <div><span>01</span><h2>Select applications</h2></div>
+            <div><span>01</span><h2>Select application</h2></div>
             <button className="text-button calculator-reset" onClick={() => {
     setSelected(initialSelection());
     setCopied(false);
   }}><RotateCcw size={14} />Reset</button>
           </div>
-          <div className="calculator-app-grid">
+          <div className="calculator-app-grid" role="radiogroup" aria-label="Application">
             {calculatorApps.map((app) => {
     const Icon = icons[app.icon];
     const active = Boolean(selected[app.id]);
     return <label className={`calculator-app-option ${active ? "selected" : ""}`} key={app.id}>
-                <input type="checkbox" checked={active} onChange={() => toggleApp(app)} />
+                <input type="radio" name="calculator-application" checked={active} onChange={() => selectApp(app)} />
                 <span className="calculator-app-check">{active && <Check size={13} />}</span>
                 <Icon size={21} />
                 <strong>{app.shortName}</strong>
@@ -124,7 +119,7 @@ function Calculator() {
   })}
           </div>
 
-          <div className="calculator-step-heading configuration-heading"><div><span>02</span><h2>Configure each service</h2></div><small>{selectedApps.length} selected</small></div>
+          <div className="calculator-step-heading configuration-heading"><div><span>02</span><h2>Configure service</h2></div><small>{selectedApps[0]?.shortName}</small></div>
           {selectedApps.length === 0 ? <div className="calculator-empty"><SlidersHorizontal /><h3>Choose an application to begin.</h3><p>Your configuration and cost breakdown will appear here.</p></div> : <div className="calculator-configurations">
               {selectedApps.map((app) => {
     const Icon = icons[app.icon];
