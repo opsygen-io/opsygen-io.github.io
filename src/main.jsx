@@ -6,6 +6,7 @@ import "./partners.css";
 import "./ai-investigation.css";
 import "./ai-reasoning.css";
 import "./contact-spacing.css";
+import "./calculator.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
