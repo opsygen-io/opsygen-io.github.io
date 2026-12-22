@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "repository": "https://github.com/opsygen-io/opsygen-io.github.io.git",
-  "author": "Vladimir Tcherkacheninov <vtcherk@opsygen.io>",
+  "author": "Vladimir Tcherkacheninov <tcherk@vegacomputers.com>",
   "license": "MIT",
   "scripts": {
     "dev": "vite",
