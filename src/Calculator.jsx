@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Activity, ArrowUpRight, Check, Cloud, Copy, Database, Minus, Plus, RotateCcw, Server, ShieldCheck, SlidersHorizontal, Workflow } from "lucide-react";
+import { Activity, ArrowUpRight, Check, Cloud, Database, Minus, Plus, RotateCcw, Server, ShieldCheck, SlidersHorizontal, Workflow } from "lucide-react";
 import { calculatorApps, calculateAppCost, defaultConfiguration, environmentProfiles, formatCapacity, formatMoney } from "./calculatorMetadata";
 import { cloudProviders, HOURS_PER_MONTH, vmDefinitions, vmTiers } from "./vmMetadata";
 import { fetchLiveVmPrice, loadVmPriceSnapshot } from "./vmPricing";
@@ -12,12 +12,12 @@ function Calculator() {
   const [snapshot, setSnapshot] = useState(null);
   const [livePrices, setLivePrices] = useState({});
   const [pendingPriceKey, setPendingPriceKey] = useState("");
-  const [copied, setCopied] = useState(false);
   const app = calculatorApps.find((item) => item.id === selectedAppId) ?? calculatorApps[0];
   const cost = calculateAppCost(app, configuration);
   const profile = environmentProfiles.find((item) => item.id === configuration.profile);
   const license = app.license.options.find((item) => item.id === configuration.license);
   const providerMetadata = cloudProviders.find((item) => item.id === provider);
+  const marketplaceUrl = app.marketplace[provider];
   const tierId = app.infrastructure.tiers.find((item) => configuration.capacity <= item.upTo)?.vmTier ?? app.infrastructure.tiers[app.infrastructure.tiers.length - 1].vmTier;
   const tier = vmTiers.find((item) => item.id === tierId) ?? vmTiers[0];
   const allowedSkus = tier.vms[provider];
@@ -34,21 +34,15 @@ function Calculator() {
   const priceSource = pendingPriceKey === priceKey ? "Checking live price…" : livePrice ? `Live · ${livePrice.source}` : snapshotPrice ? `Snapshot · ${snapshotPrice.source} · ${new Date(snapshotPrice.retrievedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}` : "Fallback metadata · live source unavailable";
   useEffect(() => { loadVmPriceSnapshot().then(setSnapshot).catch(() => setSnapshot(null)); }, []);
   useEffect(() => {
-    let active = true;
-    setPendingPriceKey(priceKey);
+    let active = true; setPendingPriceKey(priceKey);
     fetchLiveVmPrice(provider, vm.sku).then((record) => { if (active && record) setLivePrices((current) => ({ ...current, [priceKey]: record })); }).catch(() => {}).finally(() => { if (active) setPendingPriceKey(""); });
     return () => { active = false; };
   }, [priceKey, provider, vm.sku]);
-  const selectApp = (nextApp) => {
-    if (nextApp.id === selectedAppId) return;
-    setCopied(false); setSelectedAppId(nextApp.id); setConfiguration(defaultConfiguration(nextApp));
-  };
-  const updateConfiguration = (patch) => { setCopied(false); setConfiguration((current) => ({ ...current, ...patch })); };
-  const reset = () => {
-    setSelectedAppId(calculatorApps[0].id); setConfiguration(defaultConfiguration(calculatorApps[0])); setProvider("azure"); setVmChoices({}); setCopied(false);
-  };
+  const selectApp = (nextApp) => { if (nextApp.id === selectedAppId) return; setSelectedAppId(nextApp.id); setConfiguration(defaultConfiguration(nextApp)); };
+  const updateConfiguration = (patch) => setConfiguration((current) => ({ ...current, ...patch }));
+  const reset = () => { setSelectedAppId(calculatorApps[0].id); setConfiguration(defaultConfiguration(calculatorApps[0])); setProvider("azure"); setVmChoices({}); };
   const estimateText = [
-    "OPSYGEN MANAGED ENVIRONMENT ESTIMATE", "", `TOTAL: ${formatMoney(total)}/month`, `ANNUAL: ${formatMoney(total * 12)}/year`, "",
+    "OPSYGEN MANAGED ENVIRONMENT ESTIMATE", "", `TOTAL: ${formatMoney(total)}/month`, `ANNUAL: ${formatMoney(total * 12)}/year", "",
     app.name.toUpperCase(), `Cloud: ${providerMetadata.label} · ${providerMetadata.regionLabel}`, `Profile: ${profile?.label}`,
     `${app.capacity.label}: ${formatCapacity(configuration.capacity)} ${app.capacity.unit}`, `${app.license.label}: ${license?.label}`,
     `VM t-shirt: ${tier.label} · ${tier.description}`, `VM: ${nodes} × ${vm.sku} · ${vm.vcpu} vCPU · ${vm.memoryGB} GB memory per node`,
@@ -62,16 +56,9 @@ function Calculator() {
     "", "—", "Prepared via opsygen.io/#/calculator"
   ].join("\n");
   const mailto = `mailto:Opsygen%20%3Cinfo@opsygen.io%3E?subject=${encodeURIComponent("Managed environment estimate request")}&body=${encodeURIComponent(estimateText)}`;
-  const copyEstimate = async () => {
-    try { await navigator.clipboard.writeText(estimateText); } catch {
-      const textarea = document.createElement("textarea"); textarea.value = estimateText; document.body.appendChild(textarea); textarea.select(); document.execCommand("copy"); textarea.remove();
-    }
-    setCopied(true);
-  };
   return <>
     <section className="sub-hero calculator-hero"><div className="container">
-      <span className="section-kicker">MANAGED ENVIRONMENT ESTIMATOR</span>
-      <h1>Shape the environment.<br /><span>See the operating cost.</span></h1>
+      <span className="section-kicker">MANAGED ENVIRONMENT ESTIMATOR</span><h1>Shape the environment.<br /><span>See the operating cost.</span></h1>
       <p>Select one application and cloud, size the service, and compare VM and license options. Every line in the estimate is traceable to reusable metadata.</p>
       <div className="calculator-hero-note"><SlidersHorizontal size={16} /> Illustrative managed prices · VM rates from identified pricing sources</div>
     </div></section>
@@ -80,11 +67,9 @@ function Calculator() {
         <div className="calculator-cloud-title"><Cloud size={21} /><div><h2>Cloud provider</h2><p>Choose the cloud and pricing region for this estimate.</p></div></div>
         <div className="calculator-provider-options" role="radiogroup" aria-label="Cloud provider">{cloudProviders.map((item) => {
           const active = provider === item.id;
-          return <button type="button" role="radio" aria-checked={active} key={item.id} className={`calculator-provider-card ${item.id} ${active ? "active" : ""}`} onClick={() => { setProvider(item.id); setCopied(false); }}>
+          return <button type="button" role="radio" aria-checked={active} key={item.id} className={`calculator-provider-card ${item.id} ${active ? "active" : ""}`} onClick={() => setProvider(item.id)}>
             <span className="calculator-provider-top"><Cloud size={22} /><span className="calculator-provider-check">{active && <Check size={13} />}</span></span>
-            <strong>{item.shortLabel}</strong>
-            <span className="calculator-provider-region">{item.regionLabel}<small>{item.region}</small></span>
-            <span className="calculator-provider-basis">Linux · On-demand</span>
+            <strong>{item.shortLabel}</strong><span className="calculator-provider-region">{item.regionLabel}<small>{item.region}</small></span><span className="calculator-provider-basis">Linux · On-demand</span>
           </button>;
         })}</div>
       </div>
@@ -94,8 +79,7 @@ function Calculator() {
           <div className="calculator-app-grid" role="radiogroup" aria-label="Application">{calculatorApps.map((item) => {
             const Icon = icons[item.icon]; const active = item.id === selectedAppId;
             return <label className={`calculator-app-option ${active ? "selected" : ""}`} key={item.id}>
-              <input type="radio" name="calculator-application" checked={active} onChange={() => selectApp(item)} />
-              <span className="calculator-app-check">{active && <Check size={13} />}</span><Icon size={21} /><strong>{item.shortName}</strong><small>{item.description}</small>
+              <input type="radio" name="calculator-application" checked={active} onChange={() => selectApp(item)} /><span className="calculator-app-check">{active && <Check size={13} />}</span><Icon size={21} /><strong>{item.shortName}</strong><small>{item.description}</small>
               <span className="calculator-license-tag">{item.license.kind === "free" ? "OPEN SOURCE" : "BASIC OR ENTERPRISE"}</span>
             </label>;
           })}</div>
@@ -113,22 +97,20 @@ function Calculator() {
             </div>
             <div className="calculator-control calculator-vm-control">
               <div className="calculator-vm-heading"><label htmlFor="calculator-vm">Virtual machine</label><span>{tier.label} · {tier.description}</span></div>
-              <div className="calculator-vm-select"><Server size={17} /><select id="calculator-vm" value={vm.sku} onChange={(event) => { setVmChoices((current) => ({ ...current, [app.id]: event.target.value })); setCopied(false); }}>{allowedSkus.map((sku) => { const option = vmDefinitions[provider][sku]; return <option key={sku} value={sku}>{sku} · {option.vcpu} vCPU · {option.memoryGB} GB</option>; })}</select></div>
-              <div className="calculator-vm-meta"><span><b>{nodes} ×</b> {vm.sku}</span><span>{vm.family}</span><span><b>{formatMoney(infrastructure)}</b>/month</span></div>
-              <div className={`calculator-price-source ${livePrice ? "live" : ""}`}><span />{priceSource}</div>
+              <div className="calculator-vm-select"><Server size={17} /><select id="calculator-vm" value={vm.sku} onChange={(event) => setVmChoices((current) => ({ ...current, [app.id]: event.target.value }))}>{allowedSkus.map((sku) => { const option = vmDefinitions[provider][sku]; return <option key={sku} value={sku}>{sku} · {option.vcpu} vCPU · {option.memoryGB} GB</option>; })}</select></div>
+              <div className="calculator-vm-meta"><span><b>{nodes} ×</b> {vm.sku}</span><span>{vm.family}</span><span><b>{formatMoney(infrastructure)}</b>/month</span></div><div className={`calculator-price-source ${livePrice ? "live" : ""}`}><span />{priceSource}</div>
             </div>
             <div className="calculator-control"><label>{app.license.label}</label>{app.license.kind === "free" ? <div className="calculator-free-license"><Check size={15} />Free / open source<span>$0 license allowance</span></div> : <div className="calculator-segments license-segments">{app.license.options.map((option) => <button key={option.id} className={configuration.license === option.id ? "active" : ""} onClick={() => updateConfiguration({ license: option.id })}>{option.label}<span>{option.monthly === 0 && option.monthlyPerBlock === 0 ? "$0" : "Commercial"}</span></button>)}</div>}<p>{license?.description}</p></div>
             <div className="calculator-config-breakdown"><span>Operations <b>{formatMoney(cost.operations)}</b></span><span>Extra capacity <b>{formatMoney(cost.capacity)}</b></span><span>License <b>{formatMoney(cost.licensing)}</b></span><span>Cloud VMs <b>{formatMoney(infrastructure)}</b></span></div>
           </article>
         </div>
         <aside className="calculator-summary">
-          <span className="section-kicker">PLANNING ESTIMATE</span><h2>Monthly environment</h2>
-          <div className="calculator-total"><strong>{formatMoney(total)}</strong><span>USD / month</span></div>
-          <div className="calculator-annual">Annual planning total <b>{formatMoney(total * 12)}</b></div>
+          <span className="section-kicker">PLANNING ESTIMATE</span><h2>Monthly environment</h2><div className="calculator-total"><strong>{formatMoney(total)}</strong><span>USD / month</span></div><div className="calculator-annual">Annual planning total <b>{formatMoney(total * 12)}</b></div>
           <div className="calculator-summary-apps"><div><span>{app.shortName}<small>{providerMetadata.shortLabel} · {tier.label} · {nodes} {nodes === 1 ? "node" : "nodes"}</small></span><b>{formatMoney(total)}</b></div></div>
           <div className="calculator-summary-breakdown"><div><span>Managed operations</span><b>{formatMoney(cost.operations)}</b></div><div><span>Additional capacity</span><b>{formatMoney(cost.capacity)}</b></div><div><span>License allowances</span><b>{formatMoney(cost.licensing)}</b></div><div><span>Cloud VM compute</span><b>{formatMoney(infrastructure)}</b></div></div>
           <a className="button button-primary" href={mailto}>Request detailed estimate <ArrowUpRight size={17} /></a>
-          <button className="button button-ghost" onClick={copyEstimate}>{copied ? <Check size={16} /> : <Copy size={16} />} {copied ? "Estimate copied" : "Copy estimate"}</button>
+          {marketplaceUrl ? <a className={`button ${provider === "aws" ? "button-aws" : "button-primary"}`} href={marketplaceUrl} target="_blank" rel="noreferrer">Get it Now <ArrowUpRight size={17} /></a> : <button className="button button-ghost" disabled title={`Direct ${providerMetadata.shortLabel} marketplace link not configured`}>Get it Now <ArrowUpRight size={17} /></button>}
+          {!marketplaceUrl && <p className="calculator-marketplace-note">Direct {providerMetadata.shortLabel} listing link pending.</p>}
           <p className="calculator-disclaimer">Managed prices are planning estimates. VM compute uses Linux on-demand rates and 730 hours per node monthly. Storage, networking, data transfer, taxes, reservations, savings plans, and marketplace charges are excluded.</p>
         </aside>
       </div>
