@@ -8,6 +8,7 @@ import "./ai-reasoning.css";
 import "./contact-spacing.css";
 import "./calculator.css";
 import "./calculator-cloud.css";
+import "./calculator-marketplace.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
