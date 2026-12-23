@@ -210,7 +210,7 @@ function Calculator() {
                 " and ",
                 nodes,
                 " VM ",
-                nodes === 1 ? "node" : "node",
+                nodes === 1 ? "node" : "nodes",
                 "."
               ] })
             ] }),
