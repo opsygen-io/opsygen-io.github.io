@@ -1,0 +1,205 @@
+{
+ "currency": "USD",
+ "period": "month",
+ "regions": {
+  "azure": "eastus",
+  "aws": "us-east-1"
+ },
+ "price_label": "from",
+ "note": "Starting price for cloud infrastructure. Elastic licence and management fee are shown separately. Taxes and cloud support plans are not included. Your cost depends on data volume and can be much higher.",
+ "elastic_licence": {
+  "usd_per_eru_year": 14000,
+  "options": [
+   "Bring your own licence",
+   "Buy from us"
+  ]
+ },
+ "apps": [
+  {
+   "id": "elastic_observability_apm",
+   "name": "Observability",
+   "profiles": [
+    {
+     "profile": "development",
+     "from_usd": {
+      "azure": 1230,
+      "aws": 1080
+     },
+     "size": "10 GB/day, 30 days searchable, 180 days in snapshots",
+     "elastic_erus": 1,
+     "elastic_licence_usd_month": 1167,
+     "management_fee_usd_month": {
+      "plan": "Trial",
+      "azure": 0,
+      "aws": null
+     }
+    },
+    {
+     "profile": "production",
+     "from_usd": {
+      "azure": 2660,
+      "aws": 2440
+     },
+     "size": "100 GB/day, 30 days searchable, 180 days in snapshots",
+     "elastic_erus": 2,
+     "elastic_licence_usd_month": 2333,
+     "management_fee_usd_month": {
+      "plan": "Professional",
+      "azure": 2500,
+      "aws": null
+     }
+    },
+    {
+     "profile": "business_critical",
+     "from_usd": {
+      "azure": 7130,
+      "aws": 6910
+     },
+     "size": "500 GB/day, 30 days searchable, 180 days in snapshots",
+     "elastic_erus": 4,
+     "elastic_licence_usd_month": 4667,
+     "management_fee_usd_month": {
+      "plan": "Business",
+      "azure": 6000,
+      "aws": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "elastic_siem",
+   "name": "SIEM",
+   "profiles": [
+    {
+     "profile": "development",
+     "from_usd": {
+      "azure": 1230,
+      "aws": 1080
+     },
+     "size": "10 GB/day, 30 days searchable, 180 days in snapshots",
+     "machine_learning": "Basic machine learning for testing",
+     "elastic_erus": 1,
+     "elastic_licence_usd_month": 1167,
+     "management_fee_usd_month": {
+      "plan": "Trial",
+      "azure": 0,
+      "aws": null
+     }
+    },
+    {
+     "profile": "production",
+     "from_usd": {
+      "azure": 3810,
+      "aws": 3400
+     },
+     "size": "90 GB/day, 30 days searchable, 180 days in snapshots",
+     "machine_learning": "Machine learning included",
+     "elastic_erus": 2,
+     "elastic_licence_usd_month": 2333,
+     "management_fee_usd_month": {
+      "plan": "Professional",
+      "azure": 3000,
+      "aws": null
+     }
+    },
+    {
+     "profile": "business_critical",
+     "from_usd": {
+      "azure": 8970,
+      "aws": 8260
+     },
+     "size": "500 GB/day, 30 days searchable, 180 days in snapshots",
+     "machine_learning": "Machine learning included",
+     "elastic_erus": 5,
+     "elastic_licence_usd_month": 5833,
+     "management_fee_usd_month": {
+      "plan": "Business",
+      "azure": 7000,
+      "aws": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "elastic_search_vector",
+   "name": "Search",
+   "profiles": [
+    {
+     "profile": "development",
+     "from_usd": {
+      "azure": 1140,
+      "aws": 1010
+     },
+     "size": "5 GB index, data is not deleted",
+     "elastic_erus": 1,
+     "elastic_licence_usd_month": 1167,
+     "management_fee_usd_month": {
+      "plan": "Trial",
+      "azure": 0,
+      "aws": null
+     }
+    },
+    {
+     "profile": "production",
+     "from_usd": {
+      "azure": 1900,
+      "aws": 1640
+     },
+     "size": "20 GB index, data is not deleted",
+     "elastic_erus": 2,
+     "elastic_licence_usd_month": 2333,
+     "management_fee_usd_month": {
+      "plan": "Professional",
+      "azure": 2000,
+      "aws": null
+     }
+    },
+    {
+     "profile": "business_critical",
+     "from_usd": {
+      "azure": 2700,
+      "aws": 2350
+     },
+     "size": "50 GB index, data is not deleted",
+     "elastic_erus": 3,
+     "elastic_licence_usd_month": 3500,
+     "management_fee_usd_month": {
+      "plan": "Business",
+      "azure": 5000,
+      "aws": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "apache_airflow",
+   "name": "Airflow",
+   "profiles": [
+    {
+     "profile": "development",
+     "from_usd": {
+      "azure": 830,
+      "aws": 750
+     },
+     "management_fee_usd_month": null
+    },
+    {
+     "profile": "production",
+     "from_usd": {
+      "azure": 1080,
+      "aws": 980
+     },
+     "management_fee_usd_month": null
+    },
+    {
+     "profile": "business_critical",
+     "from_usd": {
+      "azure": 1480,
+      "aws": 1380
+     },
+     "management_fee_usd_month": null
+    }
+   ]
+  }
+ ]
+}
