@@ -3,10 +3,10 @@ export const cloudProviders = [
   { id: "azure", label: "Microsoft Azure", shortLabel: "Azure", regionLabel: "East US" },
   { id: "aws", label: "Amazon Web Services", shortLabel: "AWS", regionLabel: "US East (N. Virginia)" }
 ];
-export const environmentProfiles = [
-  { id: "development", label: "Development", description: "Non-production validation and testing." },
-  { id: "production", label: "Production", description: "Managed production service." },
-  { id: "business_critical", label: "Business critical", description: "Higher capacity and operational coverage." }
+export const plans = [
+  { id: "starter", label: "Starter", description: "Small production workloads. Email support." },
+  { id: "professional", label: "Professional", description: "Production workloads. Business-hours support." },
+  { id: "business", label: "Business", description: "Business-critical workloads. 24×7 support." }
 ];
 export const licenceOptions = [
   { id: "own", label: "Bring your own", description: "You already have an Elastic licence. Nothing is added to the total." },
